@@ -41,6 +41,7 @@ KAKAO_REST_API_KEY=발급받은_REST_API_키
 ```
 src
 ├── api          카카오 API 호출과 응답 타입
+├── assets       Figma에서 내보낸 아이콘
 ├── components
 │   ├── ui       도서나 API를 모르는 공용 컴포넌트 (Button, Select, InfiniteScroll 등)
 │   ├── layout   헤더와 화면 틀
