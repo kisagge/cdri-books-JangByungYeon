@@ -50,9 +50,10 @@ function CollapsedView({ book, toggleRef, onToggle }: BookViewProps) {
   )
 }
 
+/** 넓은 화면에서는 위 여백을 CollapsedView의 버튼 위치에 맞춰, 전환할 때 상세보기 버튼이 움직이지 않게 한다. */
 function ExpandedView({ book, toggleRef, onToggle }: BookViewProps) {
   return (
-    <div className="flex flex-col gap-6 pt-6 pb-10 sm:flex-row sm:flex-wrap lg:flex-nowrap lg:gap-8 lg:pr-4 lg:pl-[54px]">
+    <div className="flex flex-col gap-6 pt-6 pb-10 sm:flex-row sm:flex-wrap lg:flex-nowrap lg:gap-8 lg:pt-[26px] lg:pr-4 lg:pb-[38px] lg:pl-[54px]">
       <BookCover src={book.thumbnail} title={book.title} className="h-70 w-[210px] shrink-0 self-center sm:self-start" />
       <div className="min-w-0 sm:flex-1 lg:pt-5">
         <TitleAndAuthors book={book} />
