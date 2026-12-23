@@ -40,7 +40,7 @@ export function SearchBar({ defaultValue, onSearch }: SearchBarProps) {
   return (
     <form
       role="search"
-      className="relative h-[50px] w-[480px]"
+      className="relative h-[50px] w-full max-w-[480px]"
       onSubmit={handleSubmit}
       onBlur={handleBlur}
       onKeyDown={(event) => event.key === 'Escape' && setIsOpen(false)}

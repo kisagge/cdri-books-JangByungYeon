@@ -30,19 +30,19 @@ function CollapsedView({ book, onToggle }: BookViewProps) {
   const price = discounted ?? original
 
   return (
-    <div className="flex h-25 items-center pr-4 pl-12">
+    <div className="flex flex-wrap items-center gap-4 py-4 sm:flex-nowrap lg:h-25 lg:gap-0 lg:py-0 lg:pr-4 lg:pl-12">
       <BookCover src={book.thumbnail} title={book.title} className="h-17 w-12 shrink-0" />
-      <div className="ml-12 flex min-w-0 flex-1 items-center gap-4">
+      <div className="min-w-0 flex-1 lg:ml-12 lg:flex lg:items-center">
         <TitleAndAuthors book={book} />
+        <p className="mt-1 text-title3 lg:mx-14 lg:mt-0 lg:shrink-0">
+          {price === null ? '가격 정보 없음' : formatPrice(price)}
+        </p>
       </div>
-      <p className="mx-14 shrink-0 text-title3">
-        {price === null ? '가격 정보 없음' : formatPrice(price)}
-      </p>
-      <div className="flex shrink-0 gap-2">
-        <ButtonLink href={book.url} className="w-[115px]">
+      <div className="flex w-full gap-2 sm:w-auto sm:shrink-0">
+        <ButtonLink href={book.url} className="flex-1 sm:w-[115px] sm:flex-none">
           구매하기
         </ButtonLink>
-        <ToggleButton isExpanded={false} onClick={onToggle} />
+        <ToggleButton isExpanded={false} className="flex-1 sm:w-[115px] sm:flex-none" onClick={onToggle} />
       </div>
     </div>
   )
@@ -50,21 +50,19 @@ function CollapsedView({ book, onToggle }: BookViewProps) {
 
 function ExpandedView({ book, onToggle }: BookViewProps) {
   return (
-    <div className="flex gap-8 pt-6 pr-4 pb-10 pl-[54px]">
-      <BookCover src={book.thumbnail} title={book.title} className="h-70 w-[210px] shrink-0" />
-      <div className="min-w-0 flex-1 pt-5">
-        <div className="flex items-center gap-4">
-          <TitleAndAuthors book={book} />
-        </div>
+    <div className="flex flex-col gap-6 pt-6 pb-10 sm:flex-row sm:flex-wrap lg:flex-nowrap lg:gap-8 lg:pr-4 lg:pl-[54px]">
+      <BookCover src={book.thumbnail} title={book.title} className="h-70 w-[210px] shrink-0 self-center sm:self-start" />
+      <div className="min-w-0 sm:flex-1 lg:pt-5">
+        <TitleAndAuthors book={book} />
         <h3 className="mt-6 text-body2-bold">책 소개</h3>
-        <p className="mt-4 text-small leading-4 whitespace-pre-line">
+        <p className="mt-4 text-body2 leading-5 whitespace-pre-line lg:text-small lg:leading-4">
           {book.contents || '책 소개가 없습니다.'}
         </p>
       </div>
-      <div className="flex w-60 shrink-0 flex-col items-end">
-        <ToggleButton isExpanded onClick={onToggle} />
+      <div className="flex w-full flex-col items-end lg:w-60 lg:shrink-0">
+        <ToggleButton isExpanded className="order-last mt-2 w-full lg:order-none lg:mt-0 lg:w-[115px]" onClick={onToggle} />
         <PriceDetail book={book} />
-        <ButtonLink href={book.url} className="mt-7 w-full">
+        <ButtonLink href={book.url} className="mt-6 w-full lg:mt-7">
           구매하기
         </ButtonLink>
       </div>
@@ -74,14 +72,14 @@ function ExpandedView({ book, onToggle }: BookViewProps) {
 
 function TitleAndAuthors({ book }: BookItemProps) {
   return (
-    <>
+    <div className="min-w-0 lg:flex lg:flex-1 lg:items-center lg:gap-4">
       <h2 className="truncate py-1 text-title3" title={book.title}>
         {book.title}
       </h2>
-      <p className="max-w-40 shrink-0 truncate py-1 text-body2 text-content-secondary">
+      <p className="truncate py-1 text-body2 text-content-secondary lg:max-w-40 lg:shrink-0">
         {book.authors.join(', ')}
       </p>
-    </>
+    </div>
   )
 }
 
@@ -117,12 +115,13 @@ function PriceLabel({ children }: { children: string }) {
 
 interface ToggleButtonProps {
   isExpanded: boolean
+  className: string
   onClick: () => void
 }
 
-function ToggleButton({ isExpanded, onClick }: ToggleButtonProps) {
+function ToggleButton({ isExpanded, className, onClick }: ToggleButtonProps) {
   return (
-    <Button variant="gray" className="w-[115px]" aria-expanded={isExpanded} onClick={onClick}>
+    <Button variant="gray" className={className} aria-expanded={isExpanded} onClick={onClick}>
       상세보기
       <ChevronIcon className={`size-4 text-content-subtitle ${isExpanded ? 'rotate-180' : ''}`} />
     </Button>
