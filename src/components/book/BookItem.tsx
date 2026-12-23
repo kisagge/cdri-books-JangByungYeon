@@ -49,7 +49,7 @@ function CollapsedView({ book, isFavorite, onToggleFavorite, toggleRef, onToggle
           <FavoriteButton title={book.title} isFavorite={isFavorite} size="sm" onClick={onToggleFavorite} />
         </>
       }
-      titleAndAuthors={<TitleAndAuthors book={book} authorClassName="text-content-secondary" />}
+      titleAndAuthors={<TitleAndAuthors book={book} />}
       price={<BookPrice book={book} />}
       actions={
         <>
@@ -77,7 +77,7 @@ function ExpandedView({ book, isFavorite, onToggleFavorite, toggleRef, onToggle 
         <FavoriteButton title={book.title} isFavorite={isFavorite} size="lg" onClick={onToggleFavorite} />
       </div>
       <div className="min-w-0 sm:flex-1 lg:pt-5">
-        <TitleAndAuthors book={book} authorClassName="text-content-subtitle" />
+        <ExpandedTitleAndAuthors book={book} />
         <div className="motion-safe:animate-fade-in">
           <h3 className="mt-[21px] text-body2-bold">책 소개</h3>
           <p className="mt-4.5 text-body2 leading-5 whitespace-pre-line lg:text-small lg:leading-4">
@@ -101,13 +101,26 @@ function ExpandedView({ book, isFavorite, onToggleFavorite, toggleRef, onToggle 
   )
 }
 
-function TitleAndAuthors({ book, authorClassName }: { book: Book; authorClassName: string }) {
+/** 한 줄로 보여주고, 넘치는 제목은 말줄임한다. */
+function TitleAndAuthors({ book }: { book: Book }) {
   return (
     <div className="min-w-0 lg:flex lg:flex-1 lg:items-center lg:gap-4">
       <h2 className="truncate py-1 text-title3" title={book.title}>
         {book.title}
       </h2>
-      <p className={`truncate py-1 text-body2 lg:max-w-40 lg:shrink-0 ${authorClassName}`}>
+      <p className="truncate py-1 text-body2 text-content-secondary lg:max-w-40 lg:shrink-0">
+        {book.authors.join(', ')}
+      </p>
+    </div>
+  )
+}
+
+/** 제목을 줄바꿈해 전부 보여준다. 저자는 제목의 첫 줄에 맞춘다. */
+function ExpandedTitleAndAuthors({ book }: { book: Book }) {
+  return (
+    <div className="min-w-0 lg:flex lg:items-start lg:gap-4">
+      <h2 className="text-title3 leading-[26px] break-keep wrap-anywhere">{book.title}</h2>
+      <p className="truncate py-1 text-body2 text-content-subtitle lg:max-w-40 lg:shrink-0 lg:py-0 lg:leading-[26px]">
         {book.authors.join(', ')}
       </p>
     </div>
