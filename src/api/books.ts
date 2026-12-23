@@ -23,14 +23,29 @@ export interface BookSearchResponse {
 
 export const PAGE_SIZE = 10
 
-interface FetchBooksParams {
+/** 검색 대상 필드. person은 저자명이다. */
+export const SEARCH_TARGETS = ['title', 'person', 'publisher'] as const
+export type SearchTarget = (typeof SEARCH_TARGETS)[number]
+
+export interface BookSearchCondition {
   query: string
+  /** 없으면 전체 필드에서 검색한다. */
+  target?: SearchTarget
+}
+
+interface FetchBooksParams extends BookSearchCondition {
   page: number
   signal?: AbortSignal
 }
 
-export async function fetchBooks({ query, page, signal }: FetchBooksParams): Promise<BookSearchResponse> {
+export async function fetchBooks({
+  query,
+  target,
+  page,
+  signal,
+}: FetchBooksParams): Promise<BookSearchResponse> {
   const params = new URLSearchParams({ query, page: String(page), size: String(PAGE_SIZE) })
+  if (target) params.set('target', target)
   const response = await fetch(`/api/books?${params}`, { signal })
   if (!response.ok) {
     throw new Error(`책 검색에 실패했습니다. (${response.status})`)

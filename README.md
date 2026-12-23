@@ -7,7 +7,7 @@
 | 기능 | 상태 |
 | --- | --- |
 | 도서 검색: 전체 검색, 무한 스크롤, 검색 기록, 상세보기 | 완료 |
-| 상세 검색: 제목, 저자명, 출판사 | 예정 |
+| 상세 검색: 제목, 저자명, 출판사 | 완료 |
 | 내가 찜한 책 | 예정 |
 
 Figma 기획과 직접 정한 사항은 [docs/spec.md](docs/spec.md)에 정리했습니다.
@@ -42,11 +42,11 @@ KAKAO_REST_API_KEY=발급받은_REST_API_키
 src
 ├── api          카카오 API 호출과 응답 타입
 ├── components
-│   ├── ui       도서나 API를 모르는 공용 컴포넌트 (Button, InfiniteScroll 등)
+│   ├── ui       도서나 API를 모르는 공용 컴포넌트 (Button, Select, InfiniteScroll 등)
 │   ├── layout   헤더와 화면 틀
 │   ├── book     도서 항목, 표지, 가격
-│   └── search   검색창, 검색 기록
-├── hooks        검색 쿼리, 스크롤 감지
+│   └── search   검색창, 검색 기록, 상세 검색
+├── hooks        검색 쿼리, 스크롤과 바깥 클릭 감지
 ├── pages        화면. 저장소와 API를 컴포넌트에 연결
 ├── stores       브라우저에 저장하는 상태
 ├── styles       디자인 토큰
@@ -59,7 +59,7 @@ src
 | 파일 | 설명 |
 | --- | --- |
 | [vite.config.ts](vite.config.ts) | `/api/books` 요청에 API 키를 붙여 카카오로 전달하는 프록시 |
-| [SearchPage.tsx](src/pages/SearchPage.tsx) | 주소의 검색어를 기준으로 검색창과 결과를 연결 |
+| [SearchPage.tsx](src/pages/SearchPage.tsx) | 주소의 검색 조건을 기준으로 검색창, 상세 검색, 결과를 연결 |
 | [useBookSearch.ts](src/hooks/useBookSearch.ts) | 10개 단위 조회, 마지막 페이지 판단, 중복 도서 제거 |
 | [InfiniteScroll.tsx](src/components/ui/InfiniteScroll.tsx) | 추가 로딩과 실패 시 재시도를 담당하는 공용 컴포넌트 |
 | [BookItem.tsx](src/components/book/BookItem.tsx) | 접힘과 펼침 상태를 가진 도서 항목 |
@@ -81,7 +81,7 @@ src
 ## 강조하고 싶은 기능
 
 - **API 키 보호**: 키를 개발 서버 프록시에서만 사용해 브라우저 요청과 빌드 결과물에 포함되지 않습니다. 이 프록시는 로컬 실행(`dev`, `preview`)용이므로, 배포하려면 `/api/books`를 처리할 서버가 따로 필요합니다.
-- **주소로 유지되는 검색 상태**: 검색어를 주소에 두어 새로고침, 뒤로 가기, 링크 공유에도 결과가 유지됩니다.
+- **주소로 유지되는 검색 상태**: 검색 조건을 주소에 두어 새로고침, 뒤로 가기, 링크 공유에도 결과가 유지됩니다. 전체 검색과 상세 검색이 같은 주소 값을 쓰기 때문에, 한쪽을 실행하면 다른 쪽은 자연스럽게 초기화됩니다.
 - **실패해도 이어지는 무한 스크롤**: 추가 로딩이 실패해도 기존 목록을 유지하고 그 자리에서 다시 시도할 수 있습니다. 목록이 늘어날 때 기존 항목은 `memo`로 다시 그리지 않습니다.
 - **실제 응답으로 확인한 가격 규칙**: 할인이 없으면 판매가가 `-1`로 오는 등 API 문서에 없는 경우를 확인해 처리했습니다.
 - **반응형**: 1024px 이상은 시안대로, 좁은 화면에서는 구성을 유지하며 세로로 재배치합니다.
