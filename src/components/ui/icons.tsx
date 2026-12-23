@@ -40,6 +40,27 @@ export function ChevronIcon(props: SVGProps<SVGSVGElement>) {
   )
 }
 
+interface HeartIconProps extends SVGProps<SVGSVGElement> {
+  isFilled: boolean
+}
+
+export function HeartIcon({ isFilled, ...props }: HeartIconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      strokeWidth={1.5}
+      strokeLinejoin="round"
+      aria-hidden
+      // 비어 있을 때도 어두운 표지 위에서 보이도록 안쪽을 흰색으로 채운다.
+      fill={isFilled ? 'var(--color-red)' : 'var(--color-white)'}
+      stroke={isFilled ? 'var(--color-red)' : 'var(--color-content-subtitle)'}
+      {...props}
+    >
+      <path d="M12 21C5.5 16 2 12.4 2 8.4 2 5.4 4.3 3 7.2 3 9.1 3 10.9 4 12 5.7 13.1 4 14.9 3 16.8 3 19.7 3 22 5.4 22 8.4 22 12.4 18.5 16 12 21Z" />
+    </svg>
+  )
+}
+
 export function BookIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 80 80" fill="none" aria-hidden {...props}>

@@ -2,35 +2,50 @@ import { memo, type RefObject } from 'react'
 import type { Book } from '@/api/books'
 import { BookCover } from '@/components/book/BookCover'
 import { BookPrice, BookPriceDetail } from '@/components/book/BookPrice'
+import { FavoriteButton } from '@/components/book/FavoriteButton'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { ChevronIcon } from '@/components/ui/icons'
 import { useAccordion } from '@/hooks/useAccordion'
 
 interface BookItemProps {
   book: Book
+  isFavorite: boolean
+  onToggleFavorite: (book: Book) => void
 }
 
-interface BookViewProps extends BookItemProps {
+interface BookViewProps {
+  book: Book
+  isFavorite: boolean
+  onToggleFavorite: () => void
   toggleRef: RefObject<HTMLButtonElement | null>
   onToggle: () => void
 }
 
 /** 무한 스크롤로 목록이 늘어날 때 기존 항목은 다시 그리지 않는다. */
-export const BookItem = memo(function BookItem({ book }: BookItemProps) {
+export const BookItem = memo(function BookItem({ book, isFavorite, onToggleFavorite }: BookItemProps) {
   const { containerRef, triggerRef, isExpanded, toggle } = useAccordion<HTMLLIElement>()
   const View = isExpanded ? ExpandedView : CollapsedView
 
   return (
     <li ref={containerRef} className="border-b border-gray">
-      <View book={book} toggleRef={triggerRef} onToggle={toggle} />
+      <View
+        book={book}
+        isFavorite={isFavorite}
+        onToggleFavorite={() => onToggleFavorite(book)}
+        toggleRef={triggerRef}
+        onToggle={toggle}
+      />
     </li>
   )
 })
 
-function CollapsedView({ book, toggleRef, onToggle }: BookViewProps) {
+function CollapsedView({ book, isFavorite, onToggleFavorite, toggleRef, onToggle }: BookViewProps) {
   return (
     <div className="flex flex-wrap items-center gap-4 py-4 sm:flex-nowrap lg:h-25 lg:gap-0 lg:py-0 lg:pr-4 lg:pl-12">
-      <BookCover src={book.thumbnail} title={book.title} className="h-17 w-12 shrink-0" />
+      <div className="relative h-17 w-12 shrink-0">
+        <BookCover src={book.thumbnail} title={book.title} className="size-full" />
+        <FavoriteButton title={book.title} isFavorite={isFavorite} size="sm" onClick={onToggleFavorite} />
+      </div>
       <div className="min-w-0 flex-1 lg:ml-12 lg:flex lg:items-center">
         <TitleAndAuthors book={book} />
         <BookPrice book={book} className="mt-1 lg:mx-14 lg:mt-0 lg:shrink-0" />
@@ -51,10 +66,13 @@ function CollapsedView({ book, toggleRef, onToggle }: BookViewProps) {
 }
 
 /** 넓은 화면에서는 위 여백을 CollapsedView의 버튼 위치에 맞춰, 전환할 때 상세보기 버튼이 움직이지 않게 한다. */
-function ExpandedView({ book, toggleRef, onToggle }: BookViewProps) {
+function ExpandedView({ book, isFavorite, onToggleFavorite, toggleRef, onToggle }: BookViewProps) {
   return (
     <div className="flex flex-col gap-6 pt-6 pb-10 sm:flex-row sm:flex-wrap lg:flex-nowrap lg:gap-8 lg:pt-[26px] lg:pr-4 lg:pb-[38px] lg:pl-[54px]">
-      <BookCover src={book.thumbnail} title={book.title} className="h-70 w-[210px] shrink-0 self-center sm:self-start" />
+      <div className="relative h-70 w-[210px] shrink-0 self-center sm:self-start">
+        <BookCover src={book.thumbnail} title={book.title} className="size-full" />
+        <FavoriteButton title={book.title} isFavorite={isFavorite} size="lg" onClick={onToggleFavorite} />
+      </div>
       <div className="min-w-0 sm:flex-1 lg:pt-5">
         <TitleAndAuthors book={book} />
         <div className="motion-safe:animate-fade-in">
@@ -80,7 +98,7 @@ function ExpandedView({ book, toggleRef, onToggle }: BookViewProps) {
   )
 }
 
-function TitleAndAuthors({ book }: BookItemProps) {
+function TitleAndAuthors({ book }: { book: Book }) {
   return (
     <div className="min-w-0 lg:flex lg:flex-1 lg:items-center lg:gap-4">
       <h2 className="truncate py-1 text-title3" title={book.title}>
