@@ -1,4 +1,4 @@
-import { BookIcon } from '@/components/icons'
+import { BookIcon } from '@/components/ui/icons'
 
 export function EmptyState({ message }: { message: string }) {
   return (

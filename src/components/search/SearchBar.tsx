@@ -1,25 +1,24 @@
 import { type FocusEvent, type FormEvent, useRef, useState } from 'react'
-import { CloseIcon, SearchIcon } from '@/components/icons'
-import { useSearchHistoryStore } from '@/stores/searchHistory'
+import { SearchHistoryList } from '@/components/search/SearchHistoryList'
+import { SearchIcon } from '@/components/ui/icons'
 
 interface SearchBarProps {
   defaultValue: string
+  history: string[]
   onSearch: (keyword: string) => void
+  onRemoveHistory: (keyword: string) => void
 }
 
-export function SearchBar({ defaultValue, onSearch }: SearchBarProps) {
+export function SearchBar({ defaultValue, history, onSearch, onRemoveHistory }: SearchBarProps) {
   const [value, setValue] = useState(defaultValue)
   const [isOpen, setIsOpen] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
-  const { keywords, addKeyword, removeKeyword } = useSearchHistoryStore()
-  const isHistoryVisible = isOpen && keywords.length > 0
 
   const search = (input: string) => {
     const keyword = input.trim()
     if (!keyword) return
     setValue(keyword)
     setIsOpen(false)
-    addKeyword(keyword)
     onSearch(keyword)
   }
 
@@ -33,7 +32,7 @@ export function SearchBar({ defaultValue, onSearch }: SearchBarProps) {
   }
 
   const handleRemove = (keyword: string) => {
-    removeKeyword(keyword)
+    onRemoveHistory(keyword)
     inputRef.current?.focus()
   }
 
@@ -61,28 +60,8 @@ export function SearchBar({ defaultValue, onSearch }: SearchBarProps) {
             onClick={() => setIsOpen(true)}
           />
         </label>
-        {isHistoryVisible && (
-          // Safari는 버튼을 눌러도 포커스를 주지 않아, 입력창이 blur되며 목록이 먼저 닫히는 것을 막는다.
-          <ul
-            aria-label="검색 기록"
-            className="pr-6 pb-5 pl-[52px]"
-            onMouseDown={(event) => event.preventDefault()}
-          >
-            {keywords.map((keyword) => (
-              <li key={keyword} className="flex h-10 items-center gap-4 text-content-subtitle">
-                <button
-                  type="button"
-                  className="h-full min-w-0 flex-1 truncate text-left text-caption"
-                  onClick={() => search(keyword)}
-                >
-                  {keyword}
-                </button>
-                <button type="button" aria-label={`${keyword} 삭제`} onClick={() => handleRemove(keyword)}>
-                  <CloseIcon className="size-6 text-black" />
-                </button>
-              </li>
-            ))}
-          </ul>
+        {isOpen && history.length > 0 && (
+          <SearchHistoryList keywords={history} onSelect={search} onRemove={handleRemove} />
         )}
       </div>
     </form>

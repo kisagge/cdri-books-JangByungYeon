@@ -1,9 +1,9 @@
 import { memo, useState } from 'react'
 import type { Book } from '@/api/books'
-import { BookCover } from '@/components/BookCover'
-import { Button, ButtonLink } from '@/components/Button'
-import { ChevronIcon } from '@/components/icons'
-import { formatPrice, getBookPrice } from '@/utils/price'
+import { BookCover } from '@/components/book/BookCover'
+import { BookPrice, BookPriceDetail } from '@/components/book/BookPrice'
+import { Button, ButtonLink } from '@/components/ui/Button'
+import { ChevronIcon } from '@/components/ui/icons'
 
 interface BookItemProps {
   book: Book
@@ -26,17 +26,12 @@ export const BookItem = memo(function BookItem({ book }: BookItemProps) {
 })
 
 function CollapsedView({ book, onToggle }: BookViewProps) {
-  const { original, discounted } = getBookPrice(book)
-  const price = discounted ?? original
-
   return (
     <div className="flex flex-wrap items-center gap-4 py-4 sm:flex-nowrap lg:h-25 lg:gap-0 lg:py-0 lg:pr-4 lg:pl-12">
       <BookCover src={book.thumbnail} title={book.title} className="h-17 w-12 shrink-0" />
       <div className="min-w-0 flex-1 lg:ml-12 lg:flex lg:items-center">
         <TitleAndAuthors book={book} />
-        <p className="mt-1 text-title3 lg:mx-14 lg:mt-0 lg:shrink-0">
-          {price === null ? '가격 정보 없음' : formatPrice(price)}
-        </p>
+        <BookPrice book={book} className="mt-1 lg:mx-14 lg:mt-0 lg:shrink-0" />
       </div>
       <div className="flex w-full gap-2 sm:w-auto sm:shrink-0">
         <ButtonLink href={book.url} className="flex-1 sm:w-[115px] sm:flex-none">
@@ -61,7 +56,7 @@ function ExpandedView({ book, onToggle }: BookViewProps) {
       </div>
       <div className="flex w-full flex-col items-end lg:w-60 lg:shrink-0">
         <ToggleButton isExpanded className="order-last mt-2 w-full lg:order-none lg:mt-0 lg:w-[115px]" onClick={onToggle} />
-        <PriceDetail book={book} />
+        <BookPriceDetail book={book} className="mt-auto" />
         <ButtonLink href={book.url} className="mt-6 w-full lg:mt-7">
           구매하기
         </ButtonLink>
@@ -81,36 +76,6 @@ function TitleAndAuthors({ book }: BookItemProps) {
       </p>
     </div>
   )
-}
-
-function PriceDetail({ book }: BookItemProps) {
-  const { original, discounted } = getBookPrice(book)
-
-  if (original === null) {
-    return <p className="mt-auto text-title3">가격 정보 없음</p>
-  }
-  return (
-    <dl className="mt-auto grid grid-cols-[auto_auto] items-center justify-end gap-x-2 gap-y-4">
-      <PriceLabel>원가</PriceLabel>
-      <dd className="text-right text-title3">
-        {discounted === null ? (
-          formatPrice(original)
-        ) : (
-          <del className="font-light">{formatPrice(original)}</del>
-        )}
-      </dd>
-      {discounted !== null && (
-        <>
-          <PriceLabel>할인가</PriceLabel>
-          <dd className="text-right text-title3">{formatPrice(discounted)}</dd>
-        </>
-      )}
-    </dl>
-  )
-}
-
-function PriceLabel({ children }: { children: string }) {
-  return <dt className="text-right text-small text-content-subtitle">{children}</dt>
 }
 
 interface ToggleButtonProps {
