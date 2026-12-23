@@ -36,7 +36,7 @@ export function SearchPage() {
   return (
     <>
       <PageTitle>도서 검색</PageTitle>
-      <div className="flex items-center gap-4">
+      <div className="mt-4 flex items-center gap-4 lg:mt-7">
         {/* 검색하거나 뒤로 가면 key가 바뀌어 입력창이 현재 검색 조건으로 초기화된다. */}
         <SearchBar
           key={key}
@@ -51,7 +51,7 @@ export function SearchPage() {
           onSearch={(query, target) => setSearchParams({ query, target })}
         />
       </div>
-      <section className="mt-6" aria-label="검색 결과">
+      <section className="mt-6 lg:mt-7.25" aria-label="검색 결과">
         <SearchResult query={query} target={target} />
       </section>
     </>
@@ -85,7 +85,7 @@ function SearchResult({ query, target }: BookSearchCondition) {
       {books.length === 0 ? (
         <EmptyState message="검색된 결과가 없습니다." />
       ) : (
-        <div className="mt-9">
+        <div className="mt-10">
           <InfiniteScroll
             hasMore={hasNextPage && !isRefetching}
             isLoading={isFetchingNextPage}

@@ -45,8 +45,8 @@ export function SearchBar({ defaultValue, history, onSearch, onRemoveHistory }: 
       onKeyDown={(event) => event.key === 'Escape' && setIsOpen(false)}
     >
       <div className="absolute inset-x-0 top-0 z-10 rounded-[25px] bg-light-gray">
-        <label className="flex h-[50px] items-center gap-3 px-3">
-          <SearchIcon className="size-7 shrink-0" />
+        <label className="flex h-[50px] items-center gap-3.5 px-3">
+          <SearchIcon className="size-6.5 shrink-0" />
           <input
             ref={inputRef}
             value={value}

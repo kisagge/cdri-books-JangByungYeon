@@ -2,7 +2,7 @@ import likeFill from '@/assets/icons/like-fill.svg'
 import likeLine from '@/assets/icons/like-line.svg'
 
 const SIZES = {
-  sm: { button: 'size-7 p-0.5', icon: 'size-4' },
+  sm: { button: 'size-7 pr-px', icon: 'size-[13px]' },
   lg: { button: 'size-12 p-2', icon: 'size-6' },
 }
 

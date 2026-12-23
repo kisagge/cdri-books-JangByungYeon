@@ -14,11 +14,13 @@ export function FavoritesPage() {
   return (
     <>
       <PageTitle>내가 찜한 책</PageTitle>
-      <ResultCount label="찜한 책" count={favorites.length} />
+      <div className="mt-5">
+        <ResultCount label="찜한 책" count={favorites.length} />
+      </div>
       {favorites.length === 0 ? (
         <EmptyState message="찜한 책이 없습니다." />
       ) : (
-        <div className="mt-9">
+        <div className="mt-10">
           <InfiniteScroll
             hasMore={visibleCount < favorites.length}
             onLoadMore={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
