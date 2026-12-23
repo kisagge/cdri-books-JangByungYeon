@@ -4,7 +4,7 @@ import { useSearchHistoryStore } from '@/stores/searchHistory'
 import { createBook, createBooks } from '@/test/books'
 import { scrollToBottom } from '@/test/intersectionObserver'
 import { renderApp } from '@/test/render'
-import { mockBookSearch, mockBookSearchError } from '@/test/server'
+import { mockBookSearch, mockBookSearchError, mockBookSearchPending } from '@/test/server'
 
 const getInput = () => screen.getByPlaceholderText('검색어를 입력하세요')
 const setHistory = (keywords: string[]) => useSearchHistoryStore.setState({ keywords })
@@ -64,6 +64,18 @@ describe('전체 검색', () => {
 
     expect(await screen.findByText('책 1')).toBeInTheDocument()
   })
+
+  test('다시 시도하는 동안에는 안내 문구 대신 로딩만 보여준다', async () => {
+    mockBookSearchError()
+    const user = renderApp('/?query=하루키')
+    await screen.findByRole('alert')
+
+    mockBookSearchPending()
+    await user.click(screen.getByRole('button', { name: '다시 시도' }))
+
+    expect(await screen.findByRole('progressbar')).toBeInTheDocument()
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
 })
 
 describe('무한 스크롤', () => {
@@ -93,6 +105,22 @@ describe('무한 스크롤', () => {
     mockBookSearch(createBooks(12))
     await user.click(screen.getByRole('button', { name: '다시 시도' }))
     await waitFor(() => expect(screen.getAllByRole('listitem')).toHaveLength(12))
+  })
+
+  test('추가 로딩을 다시 시도하는 동안에는 안내 문구 대신 로딩만 보여준다', async () => {
+    mockBookSearch(createBooks(12))
+    const user = renderApp('/?query=하루키')
+    await screen.findAllByRole('listitem')
+    mockBookSearchError()
+    scrollToBottom()
+    await screen.findByRole('alert')
+
+    mockBookSearchPending()
+    await user.click(screen.getByRole('button', { name: '다시 시도' }))
+
+    expect(await screen.findByRole('progressbar')).toBeInTheDocument()
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    expect(screen.getAllByRole('listitem')).toHaveLength(10)
   })
 
   test('페이지 사이에 중복된 책은 한 번만 보여준다', async () => {

@@ -28,8 +28,12 @@ export function InfiniteScroll({
     <>
       {children}
       <div ref={endRef} />
-      {isLoading && <Loading />}
-      {errorMessage && <ErrorState message={errorMessage} onRetry={onLoadMore} />}
+      {isLoading ? (
+        // 재시도 중에도 이전 에러가 남아 있을 수 있어 로딩을 먼저 확인한다.
+        <Loading />
+      ) : (
+        errorMessage && <ErrorState message={errorMessage} onRetry={onLoadMore} />
+      )}
     </>
   )
 }
