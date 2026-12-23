@@ -41,13 +41,13 @@ export const BookItem = memo(function BookItem({ book, isFavorite, onToggleFavor
 
 function CollapsedView({ book, isFavorite, onToggleFavorite, toggleRef, onToggle }: BookViewProps) {
   return (
-    <div className="flex flex-wrap items-center gap-4 py-4 sm:flex-nowrap lg:h-25 lg:gap-0 lg:py-0 lg:pr-4 lg:pl-12">
+    <div className="flex flex-wrap items-center gap-4 py-4 sm:flex-nowrap lg:h-[99px] lg:gap-0 lg:py-0 lg:pt-px lg:pr-4 lg:pl-12">
       <div className="relative h-17 w-12 shrink-0">
         <BookCover src={book.thumbnail} title={book.title} className="size-full" />
         <FavoriteButton title={book.title} isFavorite={isFavorite} size="sm" onClick={onToggleFavorite} />
       </div>
       <div className="min-w-0 flex-1 lg:ml-12 lg:flex lg:items-center">
-        <TitleAndAuthors book={book} />
+        <TitleAndAuthors book={book} authorClassName="text-content-secondary" />
         <BookPrice book={book} className="mt-1 lg:mx-14 lg:mt-0 lg:shrink-0" />
       </div>
       <div className="flex w-full gap-2 sm:w-auto sm:shrink-0">
@@ -74,10 +74,10 @@ function ExpandedView({ book, isFavorite, onToggleFavorite, toggleRef, onToggle 
         <FavoriteButton title={book.title} isFavorite={isFavorite} size="lg" onClick={onToggleFavorite} />
       </div>
       <div className="min-w-0 sm:flex-1 lg:pt-5">
-        <TitleAndAuthors book={book} />
+        <TitleAndAuthors book={book} authorClassName="text-content-subtitle" />
         <div className="motion-safe:animate-fade-in">
-          <h3 className="mt-6 text-body2-bold">책 소개</h3>
-          <p className="mt-4 text-body2 leading-5 whitespace-pre-line lg:text-small lg:leading-4">
+          <h3 className="mt-[21px] text-body2-bold">책 소개</h3>
+          <p className="mt-4.5 text-body2 leading-5 whitespace-pre-line lg:text-small lg:leading-4">
             {book.contents || '책 소개가 없습니다.'}
           </p>
         </div>
@@ -90,7 +90,7 @@ function ExpandedView({ book, isFavorite, onToggleFavorite, toggleRef, onToggle 
           onClick={onToggle}
         />
         <BookPriceDetail book={book} className="mt-auto motion-safe:animate-fade-in" />
-        <ButtonLink href={book.url} className="mt-6 w-full lg:mt-7">
+        <ButtonLink href={book.url} className="mt-6 w-full lg:mt-8">
           구매하기
         </ButtonLink>
       </div>
@@ -98,13 +98,13 @@ function ExpandedView({ book, isFavorite, onToggleFavorite, toggleRef, onToggle 
   )
 }
 
-function TitleAndAuthors({ book }: { book: Book }) {
+function TitleAndAuthors({ book, authorClassName }: { book: Book; authorClassName: string }) {
   return (
     <div className="min-w-0 lg:flex lg:flex-1 lg:items-center lg:gap-4">
       <h2 className="truncate py-1 text-title3" title={book.title}>
         {book.title}
       </h2>
-      <p className="truncate py-1 text-body2 text-content-secondary lg:max-w-40 lg:shrink-0">
+      <p className={`truncate py-1 text-body2 lg:max-w-40 lg:shrink-0 ${authorClassName}`}>
         {book.authors.join(', ')}
       </p>
     </div>
@@ -122,7 +122,7 @@ function ToggleButton({ ref, isExpanded, className, onClick }: ToggleButtonProps
   return (
     <Button ref={ref} variant="gray" className={className} aria-expanded={isExpanded} onClick={onClick}>
       상세보기
-      <ChevronIcon className={`size-4 text-content-subtitle ${isExpanded ? 'rotate-180' : ''}`} />
+      <ChevronIcon className={`-mr-2 -ml-1 size-6 text-icon ${isExpanded ? 'rotate-180' : ''}`} />
     </Button>
   )
 }

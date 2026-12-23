@@ -15,6 +15,10 @@
   --color-content-secondary: #6d7582;
   --color-content-subtitle: #8d94a0;
 
+  /* 스타일 가이드에는 없지만 화면 시안에 쓰인 색상 */
+  --color-content-title: #1a1e27;
+  --color-icon: #b1b8c0;
+
   --text-title1: 24px;
   --text-title1--line-height: 24px;
   --text-title1--font-weight: 700;

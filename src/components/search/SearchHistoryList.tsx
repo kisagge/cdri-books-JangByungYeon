@@ -11,7 +11,7 @@ export function SearchHistoryList({ keywords, onSelect, onRemove }: SearchHistor
     // Safari는 버튼을 눌러도 포커스를 주지 않아, 입력창이 blur되며 목록이 먼저 닫히는 것을 막는다.
     <ul
       aria-label="검색 기록"
-      className="pr-6 pb-5 pl-[52px]"
+      className="pt-[7px] pr-6 pb-4 pl-[52px]"
       onMouseDown={(event) => event.preventDefault()}
     >
       {keywords.map((keyword) => (

@@ -49,7 +49,7 @@ export function Select<T extends string>({
         onClick={() => setIsOpen((prev) => !prev)}
       >
         {selectedLabel}
-        <ChevronIcon className="size-4 text-content-subtitle" />
+        <ChevronIcon className="size-3.5 text-icon" />
       </button>
       {isOpen && (
         <ul className="absolute inset-x-0 top-full z-10 mt-1.5 bg-white shadow-[0_0_4px_rgb(0_0_0/0.25)]">

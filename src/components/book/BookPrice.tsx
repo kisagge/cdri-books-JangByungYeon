@@ -24,9 +24,9 @@ export function BookPriceDetail({ book, className = '' }: BookPriceProps) {
     return <p className={`text-title3 ${className}`}>{NO_PRICE}</p>
   }
   return (
-    <dl className={`grid grid-cols-[auto_auto] items-center justify-end gap-x-2 gap-y-4 ${className}`}>
+    <dl className={`grid grid-cols-[auto_auto] items-center justify-end gap-x-2 gap-y-[17px] pr-1 ${className}`}>
       <PriceLabel>원가</PriceLabel>
-      <dd className="text-right text-title3">
+      <dd className="text-title3">
         {discounted === null ? (
           formatPrice(original)
         ) : (
@@ -36,7 +36,7 @@ export function BookPriceDetail({ book, className = '' }: BookPriceProps) {
       {discounted !== null && (
         <>
           <PriceLabel>할인가</PriceLabel>
-          <dd className="text-right text-title3">{formatPrice(discounted)}</dd>
+          <dd className="text-title3">{formatPrice(discounted)}</dd>
         </>
       )}
     </dl>
