@@ -10,6 +10,7 @@ import { Loading } from '@/components/ui/Loading'
 import { PageTitle } from '@/components/ui/PageTitle'
 import { ResultCount } from '@/components/ui/ResultCount'
 import { useBookSearch } from '@/hooks/useBookSearch'
+import { useFavorites } from '@/hooks/useFavorites'
 import { useSearchHistoryStore } from '@/stores/searchHistory'
 
 // 검색 조건을 주소에 두어 새로고침, 뒤로 가기, 링크 공유에도 결과가 유지되게 한다.
@@ -71,6 +72,7 @@ function SearchResult({ query, target }: BookSearchCondition) {
     fetchNextPage,
     refetch,
   } = useBookSearch({ query, target })
+  const { favoriteIsbns, toggleFavorite } = useFavorites()
 
   if (isLoading) return <Loading />
   if (isError && !data) return <ErrorState message={ERROR_MESSAGE} onRetry={refetch} />
@@ -90,7 +92,7 @@ function SearchResult({ query, target }: BookSearchCondition) {
             errorMessage={isFetchNextPageError ? ERROR_MESSAGE : undefined}
             onLoadMore={fetchNextPage}
           >
-            <BookList books={books} />
+            <BookList books={books} favoriteIsbns={favoriteIsbns} onToggleFavorite={toggleFavorite} />
           </InfiniteScroll>
         </div>
       )}
