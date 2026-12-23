@@ -1,4 +1,4 @@
-import { http, HttpResponse } from 'msw'
+import { delay, http, HttpResponse } from 'msw'
 import { setupServer } from 'msw/node'
 import type { Book } from '@/api/books'
 
@@ -24,4 +24,14 @@ export function mockBookSearch(books: Book[]) {
 
 export function mockBookSearchError() {
   server.use(http.get('/api/books', () => new HttpResponse(null, { status: 500 })))
+}
+
+/** 응답이 오지 않는 로딩 상태를 재현한다. */
+export function mockBookSearchPending() {
+  server.use(
+    http.get('/api/books', async () => {
+      await delay('infinite')
+      return new HttpResponse(null)
+    }),
+  )
 }

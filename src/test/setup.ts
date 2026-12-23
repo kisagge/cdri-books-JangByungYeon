@@ -6,6 +6,9 @@ import { MockIntersectionObserver } from '@/test/intersectionObserver'
 import { server } from '@/test/server'
 
 vi.stubGlobal('IntersectionObserver', MockIntersectionObserver)
+// jsdom에는 애니메이션과 미디어 쿼리가 없다.
+vi.stubGlobal('matchMedia', () => ({ matches: false }))
+Element.prototype.animate = () => ({ cancel: () => {} }) as Animation
 
 beforeAll(() => server.listen({ onUnhandledFrame: 'error' }))
 

@@ -1,10 +1,10 @@
 import { screen, waitFor, within } from '@testing-library/react'
-import { describe, expect, test } from 'vitest'
+import { afterEach, describe, expect, test, vi } from 'vitest'
 import { useSearchHistoryStore } from '@/stores/searchHistory'
 import { createBook, createBooks } from '@/test/books'
 import { scrollToBottom } from '@/test/intersectionObserver'
 import { renderApp } from '@/test/render'
-import { mockBookSearch, mockBookSearchError } from '@/test/server'
+import { mockBookSearch, mockBookSearchError, mockBookSearchPending } from '@/test/server'
 
 const getInput = () => screen.getByPlaceholderText('검색어를 입력하세요')
 const setHistory = (keywords: string[]) => useSearchHistoryStore.setState({ keywords })
@@ -64,6 +64,18 @@ describe('전체 검색', () => {
 
     expect(await screen.findByText('책 1')).toBeInTheDocument()
   })
+
+  test('다시 시도하는 동안에는 안내 문구 대신 로딩만 보여준다', async () => {
+    mockBookSearchError()
+    const user = renderApp('/?query=하루키')
+    await screen.findByRole('alert')
+
+    mockBookSearchPending()
+    await user.click(screen.getByRole('button', { name: '다시 시도' }))
+
+    expect(await screen.findByRole('progressbar')).toBeInTheDocument()
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
 })
 
 describe('무한 스크롤', () => {
@@ -93,6 +105,22 @@ describe('무한 스크롤', () => {
     mockBookSearch(createBooks(12))
     await user.click(screen.getByRole('button', { name: '다시 시도' }))
     await waitFor(() => expect(screen.getAllByRole('listitem')).toHaveLength(12))
+  })
+
+  test('추가 로딩을 다시 시도하는 동안에는 안내 문구 대신 로딩만 보여준다', async () => {
+    mockBookSearch(createBooks(12))
+    const user = renderApp('/?query=하루키')
+    await screen.findAllByRole('listitem')
+    mockBookSearchError()
+    scrollToBottom()
+    await screen.findByRole('alert')
+
+    mockBookSearchPending()
+    await user.click(screen.getByRole('button', { name: '다시 시도' }))
+
+    expect(await screen.findByRole('progressbar')).toBeInTheDocument()
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    expect(screen.getAllByRole('listitem')).toHaveLength(10)
   })
 
   test('페이지 사이에 중복된 책은 한 번만 보여준다', async () => {
@@ -219,5 +247,67 @@ describe('도서 항목', () => {
 
     await user.click(screen.getByRole('button', { name: '상세보기' }))
     expect(screen.getByText('책 소개가 없습니다.')).toBeInTheDocument()
+  })
+})
+
+describe('상세보기 애니메이션', () => {
+  const HEIGHT = { collapsed: 100, expanded: 345 }
+
+  // jsdom은 레이아웃을 계산하지 않아, 펼침 여부에 따른 높이를 직접 돌려준다.
+  const mockHeight = () =>
+    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (this: HTMLElement) {
+      return this.textContent?.includes('책 소개') ? HEIGHT.expanded : HEIGHT.collapsed
+    })
+  afterEach(() => {
+    vi.restoreAllMocks()
+  })
+
+  test('펼치고 접을 때 바뀌기 전 높이에서 바뀐 높이로 움직인다', async () => {
+    mockHeight()
+    const animate = vi.spyOn(Element.prototype, 'animate')
+    mockBookSearch([createBook()])
+    const user = renderApp('/?query=하루키')
+    const toggle = await screen.findByRole('button', { name: '상세보기' })
+    expect(animate).not.toHaveBeenCalled()
+
+    await user.click(toggle)
+    await user.click(screen.getByRole('button', { name: '상세보기' }))
+
+    // 버튼과 제목까지 깜빡이지 않도록 투명도는 건드리지 않고 높이만 움직인다.
+    const keyframes = animate.mock.calls.map(([keyframes]) => keyframes)
+    expect(keyframes).toEqual([
+      [
+        { height: '100px', overflow: 'hidden' },
+        { height: '345px', overflow: 'hidden' },
+      ],
+      [
+        { height: '345px', overflow: 'hidden' },
+        { height: '100px', overflow: 'hidden' },
+      ],
+    ])
+  })
+
+  test('동작 줄이기를 켠 사용자에게는 움직임 없이 전환한다', async () => {
+    vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: true } as MediaQueryList)
+    const animate = vi.spyOn(Element.prototype, 'animate')
+    mockBookSearch([createBook()])
+    const user = renderApp('/?query=하루키')
+
+    await user.click(await screen.findByRole('button', { name: '상세보기' }))
+
+    expect(screen.getByText('책 소개')).toBeInTheDocument()
+    expect(animate).not.toHaveBeenCalled()
+  })
+
+  test('펼치고 접어도 상세보기 버튼의 포커스를 유지한다', async () => {
+    mockBookSearch([createBook()])
+    const user = renderApp('/?query=하루키')
+
+    await user.click(await screen.findByRole('button', { name: '상세보기' }))
+    expect(screen.getByRole('button', { name: '상세보기' })).toHaveFocus()
+
+    await user.keyboard('{Enter}')
+    expect(screen.queryByText('책 소개')).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: '상세보기' })).toHaveFocus()
   })
 })
