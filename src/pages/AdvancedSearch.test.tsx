@@ -87,15 +87,34 @@ describe('상세 검색 실행', () => {
     expect(requests[0].get('target')).toBe(target)
   })
 
-  test('빈 검색어로는 검색하지 않고 팝업을 열어 둔다', async () => {
+  test.each([
+    ['빈 값', ''],
+    ['공백', '   '],
+  ])('%s이면 검색하지 않고 입력창에 안내 문구를 보여준다', async (_, value) => {
     const requests = mockBookSearch(createBooks(1))
     const user = renderApp()
     await user.click(getOpenButton())
+    if (value) await user.type(getInput(), value)
 
     await user.click(screen.getByRole('button', { name: '검색하기' }))
 
     expect(requests).toHaveLength(0)
     expect(queryPopup()).toBeInTheDocument()
+    expect(screen.getByRole('alert')).toHaveTextContent('검색어를 입력해 주세요.')
+    expect(getInput()).toHaveFocus()
+    expect(getInput()).toBeInvalid()
+  })
+
+  test('다시 입력하면 안내 문구가 사라진다', async () => {
+    const user = renderApp()
+    await user.click(getOpenButton())
+    await user.click(screen.getByRole('button', { name: '검색하기' }))
+    expect(screen.getByRole('alert')).toBeInTheDocument()
+
+    await user.type(getInput(), '하')
+
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    expect(getInput()).toBeValid()
   })
 
   test('검색 기록에는 저장하지 않는다', async () => {

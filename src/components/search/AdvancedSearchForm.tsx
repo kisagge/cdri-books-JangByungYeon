@@ -1,4 +1,4 @@
-import { type FormEvent, useState } from 'react'
+import { type FormEvent, useId, useRef, useState } from 'react'
 import { SEARCH_TARGETS, type SearchTarget } from '@/api/books'
 import { Button } from '@/components/ui/Button'
 import { Select } from '@/components/ui/Select'
@@ -23,15 +23,23 @@ export function AdvancedSearchForm({
 }: AdvancedSearchFormProps) {
   const [target, setTarget] = useState(defaultTarget)
   const [query, setQuery] = useState(defaultQuery)
+  const [hasError, setHasError] = useState(false)
+  const inputRef = useRef<HTMLInputElement>(null)
+  const errorId = useId()
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault()
     const trimmed = query.trim()
-    if (trimmed) onSubmit(trimmed, target)
+    if (!trimmed) {
+      setHasError(true)
+      inputRef.current?.focus()
+      return
+    }
+    onSubmit(trimmed, target)
   }
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className="relative" onSubmit={handleSubmit}>
       <div className="flex gap-1">
         <Select
           label="검색 조건"
@@ -41,16 +49,28 @@ export function AdvancedSearchForm({
           className="w-25 shrink-0"
         />
         <input
+          ref={inputRef}
           autoFocus
           value={query}
           placeholder="검색어 입력"
           aria-label="상세 검색어"
+          aria-invalid={hasError}
+          aria-describedby={hasError ? errorId : undefined}
           autoComplete="off"
           enterKeyHint="search"
-          className="h-9 min-w-0 flex-1 border-b border-primary px-2.5 text-body2 outline-none placeholder:text-content-subtitle"
-          onChange={(event) => setQuery(event.target.value)}
+          className="h-9 min-w-0 flex-1 border-b border-primary px-2.5 aria-invalid:border-red text-body2 outline-none placeholder:text-content-subtitle"
+          onChange={(event) => {
+            setQuery(event.target.value)
+            setHasError(false)
+          }}
         />
       </div>
+      {/* 입력창과 버튼 사이 여백에 겹쳐 놓아 팝업 크기가 바뀌지 않게 한다. */}
+      {hasError && (
+        <p id={errorId} role="alert" className="absolute top-[39px] left-[114px] text-small text-red">
+          검색어를 입력해 주세요.
+        </p>
+      )}
       <Button type="submit" size="sm" className="mt-4 w-full">
         검색하기
       </Button>
