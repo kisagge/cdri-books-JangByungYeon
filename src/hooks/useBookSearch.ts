@@ -1,5 +1,5 @@
 import { type InfiniteData, useInfiniteQuery } from '@tanstack/react-query'
-import { type BookSearchResponse, fetchBooks } from '@/api/books'
+import { type BookSearchCondition, type BookSearchResponse, fetchBooks } from '@/api/books'
 
 /** 카카오 API가 허용하는 마지막 페이지 */
 const MAX_PAGE = 50
@@ -10,10 +10,10 @@ function selectBooks({ pages }: InfiniteData<BookSearchResponse>) {
   return { books: [...books.values()], totalCount: pages[0].meta.total_count }
 }
 
-export function useBookSearch(query: string) {
+export function useBookSearch({ query, target }: BookSearchCondition) {
   return useInfiniteQuery({
-    queryKey: ['books', query],
-    queryFn: ({ pageParam, signal }) => fetchBooks({ query, page: pageParam, signal }),
+    queryKey: ['books', { query, target }],
+    queryFn: ({ pageParam, signal }) => fetchBooks({ query, target, page: pageParam, signal }),
     initialPageParam: 1,
     getNextPageParam: (lastPage, _pages, page) =>
       lastPage.meta.is_end || page >= MAX_PAGE ? undefined : page + 1,
