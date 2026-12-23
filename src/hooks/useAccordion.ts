@@ -38,7 +38,6 @@ export function useAccordion<T extends HTMLElement>() {
       ],
       TIMING,
     )
-    container.firstElementChild?.animate([{ opacity: 0 }, { opacity: 1 }], TIMING)
   }, [isExpanded])
 
   return { containerRef, triggerRef, isExpanded, toggle }

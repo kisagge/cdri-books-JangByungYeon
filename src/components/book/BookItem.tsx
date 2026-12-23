@@ -56,10 +56,12 @@ function ExpandedView({ book, toggleRef, onToggle }: BookViewProps) {
       <BookCover src={book.thumbnail} title={book.title} className="h-70 w-[210px] shrink-0 self-center sm:self-start" />
       <div className="min-w-0 sm:flex-1 lg:pt-5">
         <TitleAndAuthors book={book} />
-        <h3 className="mt-6 text-body2-bold">책 소개</h3>
-        <p className="mt-4 text-body2 leading-5 whitespace-pre-line lg:text-small lg:leading-4">
-          {book.contents || '책 소개가 없습니다.'}
-        </p>
+        <div className="motion-safe:animate-fade-in">
+          <h3 className="mt-6 text-body2-bold">책 소개</h3>
+          <p className="mt-4 text-body2 leading-5 whitespace-pre-line lg:text-small lg:leading-4">
+            {book.contents || '책 소개가 없습니다.'}
+          </p>
+        </div>
       </div>
       <div className="flex w-full flex-col items-end lg:w-60 lg:shrink-0">
         <ToggleButton
@@ -68,7 +70,7 @@ function ExpandedView({ book, toggleRef, onToggle }: BookViewProps) {
           className="order-last mt-2 w-full lg:order-none lg:mt-0 lg:w-[115px]"
           onClick={onToggle}
         />
-        <BookPriceDetail book={book} className="mt-auto" />
+        <BookPriceDetail book={book} className="mt-auto motion-safe:animate-fade-in" />
         <ButtonLink href={book.url} className="mt-6 w-full lg:mt-7">
           구매하기
         </ButtonLink>

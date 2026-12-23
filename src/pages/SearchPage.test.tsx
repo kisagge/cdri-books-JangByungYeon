@@ -230,11 +230,6 @@ describe('상세보기 애니메이션', () => {
     vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (this: HTMLElement) {
       return this.textContent?.includes('책 소개') ? HEIGHT.expanded : HEIGHT.collapsed
     })
-  const getAnimatedHeights = (spy: { mock: { calls: Parameters<Element['animate']>[] } }) =>
-    spy.mock.calls
-      .map(([keyframes]) => (keyframes as Keyframe[]).map(({ height }) => height))
-      .filter(([height]) => height !== undefined)
-
   afterEach(() => {
     vi.restoreAllMocks()
   })
@@ -250,9 +245,17 @@ describe('상세보기 애니메이션', () => {
     await user.click(toggle)
     await user.click(screen.getByRole('button', { name: '상세보기' }))
 
-    expect(getAnimatedHeights(animate)).toEqual([
-      ['100px', '345px'],
-      ['345px', '100px'],
+    // 버튼과 제목까지 깜빡이지 않도록 투명도는 건드리지 않고 높이만 움직인다.
+    const keyframes = animate.mock.calls.map(([keyframes]) => keyframes)
+    expect(keyframes).toEqual([
+      [
+        { height: '100px', overflow: 'hidden' },
+        { height: '345px', overflow: 'hidden' },
+      ],
+      [
+        { height: '345px', overflow: 'hidden' },
+        { height: '100px', overflow: 'hidden' },
+      ],
     ])
   })
 
