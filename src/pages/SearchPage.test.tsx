@@ -29,6 +29,15 @@ describe('전체 검색', () => {
     expect(requests[0].has('target')).toBe(false)
   })
 
+  test('검색하는 동안 결과가 들어올 자리에 스켈레톤 10개를 보여준다', async () => {
+    mockBookSearchPending()
+    renderApp('/?query=하루키')
+
+    expect(await screen.findByRole('progressbar', { name: '불러오는 중' })).toBeInTheDocument()
+    expect(screen.getAllByTestId('book-skeleton')).toHaveLength(10)
+    expect(screen.queryByText('검색된 결과가 없습니다.')).not.toBeInTheDocument()
+  })
+
   test('빈 검색어는 무시한다', async () => {
     const requests = mockBookSearch(createBooks(1))
     const user = renderApp()
@@ -90,6 +99,18 @@ describe('무한 스크롤', () => {
     scrollToBottom()
     expect(requests.map((params) => params.get('page'))).toEqual(['1', '2'])
     expect(requests[0].get('size')).toBe('10')
+  })
+
+  test('추가로 불러오는 동안 기존 목록 아래에 스켈레톤을 보여준다', async () => {
+    mockBookSearch(createBooks(12))
+    renderApp('/?query=하루키')
+    await screen.findAllByRole('listitem')
+
+    mockBookSearchPending()
+    scrollToBottom()
+
+    expect(await screen.findAllByTestId('book-skeleton')).toHaveLength(3)
+    expect(screen.getAllByRole('listitem')).toHaveLength(10)
   })
 
   test('추가 로딩이 실패해도 기존 결과를 유지하고 다시 시도할 수 있다', async () => {
