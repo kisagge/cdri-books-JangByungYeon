@@ -1,18 +1,12 @@
-import { render, screen } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
-import { MemoryRouter } from 'react-router'
+import { screen } from '@testing-library/react'
 import { expect, test } from 'vitest'
-import { App } from '@/App'
+import { renderApp } from '@/test/render'
 
 test('헤더 메뉴로 도서 검색과 내가 찜한 책 화면을 오간다', async () => {
-  render(
-    <MemoryRouter>
-      <App />
-    </MemoryRouter>,
-  )
+  const user = renderApp()
   expect(screen.getByRole('heading', { name: '도서 검색' })).toBeInTheDocument()
 
-  await userEvent.click(screen.getByRole('link', { name: '내가 찜한 책' }))
+  await user.click(screen.getByRole('link', { name: '내가 찜한 책' }))
 
   expect(screen.getByRole('heading', { name: '내가 찜한 책' })).toBeInTheDocument()
   expect(screen.getByRole('link', { name: '내가 찜한 책' })).toHaveAttribute('aria-current', 'page')

@@ -7,17 +7,17 @@ const NAV_ITEMS = [
 
 export function Header() {
   return (
-    <header className="mx-auto grid h-20 w-full max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center">
-      <Link to="/" className="text-title1">
+    <header className="mx-auto flex h-16 w-full max-w-[1632px] items-center justify-between px-4 lg:grid lg:h-20 lg:grid-cols-[1fr_auto_1fr]">
+      <Link to="/" className="text-caption font-bold sm:text-title1">
         CERTICOS BOOKS
       </Link>
-      <nav className="flex gap-14">
+      <nav className="flex gap-3 sm:gap-8 lg:gap-14">
         {NAV_ITEMS.map(({ to, label }) => (
           <NavLink
             key={to}
             to={to}
             className={({ isActive }) =>
-              `border-b py-1 text-body1 ${isActive ? 'border-primary' : 'border-transparent'}`
+              `border-b pt-[9px] pb-2 text-body2 sm:text-body1 ${isActive ? 'border-primary' : 'border-transparent'}`
             }
           >
             {label}
