@@ -1,5 +1,5 @@
-import heartFill from '@/assets/icons/heart-fill.svg'
-import heartLine from '@/assets/icons/heart-line.svg'
+import likeFill from '@/assets/icons/like-fill.svg'
+import likeLine from '@/assets/icons/like-line.svg'
 
 const SIZES = {
   sm: { button: 'size-7 p-0.5', icon: 'size-4' },
@@ -23,7 +23,7 @@ export function FavoriteButton({ title, isFavorite, size, onClick }: FavoriteBut
       className={`absolute top-0 right-0 flex items-start justify-end ${SIZES[size].button}`}
       onClick={onClick}
     >
-      <img src={isFavorite ? heartFill : heartLine} alt="" className={SIZES[size].icon} />
+      <img src={isFavorite ? likeFill : likeLine} alt="" className={SIZES[size].icon} />
     </button>
   )
 }
