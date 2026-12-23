@@ -3,21 +3,21 @@ import { formatPrice, getBookPrice } from '@/utils/price'
 
 const NO_PRICE = '가격 정보 없음'
 
-interface BookPriceProps {
+interface BookPriceDetailProps {
   book: Book
   className?: string
 }
 
 /** 할인가가 있으면 할인가, 없으면 원가 하나만 보여준다. */
-export function BookPrice({ book, className = '' }: BookPriceProps) {
+export function BookPrice({ book }: { book: Book }) {
   const { original, discounted } = getBookPrice(book)
   const price = discounted ?? original
 
-  return <p className={`text-title3 ${className}`}>{price === null ? NO_PRICE : formatPrice(price)}</p>
+  return <p className="text-title3">{price === null ? NO_PRICE : formatPrice(price)}</p>
 }
 
 /** 원가와 할인가를 함께 보여준다. */
-export function BookPriceDetail({ book, className = '' }: BookPriceProps) {
+export function BookPriceDetail({ book, className = '' }: BookPriceDetailProps) {
   const { original, discounted } = getBookPrice(book)
 
   if (original === null) {

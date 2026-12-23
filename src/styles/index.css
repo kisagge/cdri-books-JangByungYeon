@@ -45,6 +45,7 @@
   --text-small--font-weight: 500;
 
   --animate-fade-in: fade-in 200ms ease-out;
+  --animate-fade-in-delayed: fade-in 200ms ease-out 150ms backwards;
 
   @keyframes fade-in {
     from {

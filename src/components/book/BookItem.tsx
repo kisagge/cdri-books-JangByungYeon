@@ -2,6 +2,7 @@ import { memo, type RefObject } from 'react'
 import type { Book } from '@/api/books'
 import { BookCover } from '@/components/book/BookCover'
 import { BookPrice, BookPriceDetail } from '@/components/book/BookPrice'
+import { CollapsedLayout } from '@/components/book/CollapsedLayout'
 import { FavoriteButton } from '@/components/book/FavoriteButton'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { ChevronIcon } from '@/components/ui/icons'
@@ -41,27 +42,29 @@ export const BookItem = memo(function BookItem({ book, isFavorite, onToggleFavor
 
 function CollapsedView({ book, isFavorite, onToggleFavorite, toggleRef, onToggle }: BookViewProps) {
   return (
-    <div className="flex flex-wrap items-center gap-4 py-4 sm:flex-nowrap lg:h-[99px] lg:gap-0 lg:py-0 lg:pt-px lg:pr-4 lg:pl-12">
-      <div className="relative h-17 w-12 shrink-0">
-        <BookCover src={book.thumbnail} title={book.title} className="size-full" />
-        <FavoriteButton title={book.title} isFavorite={isFavorite} size="sm" onClick={onToggleFavorite} />
-      </div>
-      <div className="min-w-0 flex-1 lg:ml-12 lg:flex lg:items-center">
-        <TitleAndAuthors book={book} authorClassName="text-content-secondary" />
-        <BookPrice book={book} className="mt-1 lg:mx-14 lg:mt-0 lg:shrink-0" />
-      </div>
-      <div className="flex w-full gap-2 sm:w-auto sm:shrink-0">
-        <ButtonLink href={book.url} className="flex-1 sm:w-[115px] sm:flex-none">
-          구매하기
-        </ButtonLink>
-        <ToggleButton
-          ref={toggleRef}
-          isExpanded={false}
-          className="flex-1 sm:w-[115px] sm:flex-none"
-          onClick={onToggle}
-        />
-      </div>
-    </div>
+    <CollapsedLayout
+      cover={
+        <>
+          <BookCover src={book.thumbnail} title={book.title} className="size-full" />
+          <FavoriteButton title={book.title} isFavorite={isFavorite} size="sm" onClick={onToggleFavorite} />
+        </>
+      }
+      titleAndAuthors={<TitleAndAuthors book={book} authorClassName="text-content-secondary" />}
+      price={<BookPrice book={book} />}
+      actions={
+        <>
+          <ButtonLink href={book.url} className="flex-1 sm:w-[115px] sm:flex-none">
+            구매하기
+          </ButtonLink>
+          <ToggleButton
+            ref={toggleRef}
+            isExpanded={false}
+            className="flex-1 sm:w-[115px] sm:flex-none"
+            onClick={onToggle}
+          />
+        </>
+      }
+    />
   )
 }
 

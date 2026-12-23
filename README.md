@@ -43,7 +43,7 @@ src
 ├── api          카카오 API 호출과 응답 타입
 ├── assets       Figma에서 내보낸 아이콘
 ├── components
-│   ├── ui       도서나 API를 모르는 공용 컴포넌트 (Button, Select, InfiniteScroll 등)
+│   ├── ui       도서나 API를 모르는 공용 컴포넌트 (Button, Select, Skeleton 등)
 │   ├── layout   헤더와 화면 틀
 │   ├── book     도서 항목, 표지, 가격, 찜하기 버튼
 │   └── search   검색창, 검색 기록, 상세 검색
