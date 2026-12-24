@@ -144,6 +144,22 @@ describe('무한 스크롤', () => {
     expect(screen.getAllByRole('listitem')).toHaveLength(10)
   })
 
+  test('다른 화면에 다녀와도 불러온 페이지를 다시 요청하지 않는다', async () => {
+    const requests = mockBookSearch(createBooks(12))
+    const user = renderApp('/?query=하루키')
+    await screen.findAllByRole('listitem')
+    scrollToBottom()
+    await waitFor(() => expect(screen.getAllByRole('listitem')).toHaveLength(12))
+
+    await user.click(screen.getByRole('link', { name: '내가 찜한 책' }))
+    await user.click(screen.getByRole('link', { name: '도서 검색' }))
+    await user.type(screen.getByPlaceholderText('검색어를 입력하세요'), '하루키{Enter}')
+
+    expect(await screen.findAllByRole('listitem')).toHaveLength(12)
+    await new Promise((resolve) => setTimeout(resolve, 50))
+    expect(requests).toHaveLength(2)
+  })
+
   test('페이지 사이에 중복된 책은 한 번만 보여준다', async () => {
     const books = createBooks(11)
     mockBookSearch([...books, books[0]])

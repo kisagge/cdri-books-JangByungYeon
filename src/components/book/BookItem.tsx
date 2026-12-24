@@ -28,7 +28,12 @@ export const BookItem = memo(function BookItem({ book, isFavorite, onToggleFavor
   const View = isExpanded ? ExpandedView : CollapsedView
 
   return (
-    <li ref={containerRef} className="border-b border-gray">
+    // content-visibility: 화면 밖 항목은 그리지 않아, 목록이 길어도 펼침 애니메이션이 끊기지 않는다.
+    // 그려지기 전에는 contain-intrinsic-size의 높이로 자리를 잡는다. clip-margin은 포커스 테두리가 잘리지 않게 한다.
+    <li
+      ref={containerRef}
+      className="border-b border-gray [contain-intrinsic-size:auto_167px] [content-visibility:auto] [overflow-clip-margin:4px] sm:[contain-intrinsic-size:auto_103px] lg:[contain-intrinsic-size:auto_100px]"
+    >
       <View
         book={book}
         isFavorite={isFavorite}
