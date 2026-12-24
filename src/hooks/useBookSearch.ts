@@ -19,5 +19,8 @@ export function useBookSearch({ query, target }: BookSearchCondition) {
       lastPage.meta.is_end || page >= MAX_PAGE ? undefined : page + 1,
     select: selectBooks,
     enabled: query !== '',
+    // 무한 쿼리는 다시 불러올 때 지금까지의 모든 페이지를 차례로 요청한다.
+    // 검색 결과는 자주 바뀌지 않으므로 캐시에 있는 동안에는 다시 요청하지 않는다.
+    staleTime: Infinity,
   })
 }
