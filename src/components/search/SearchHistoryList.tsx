@@ -15,7 +15,7 @@ export function SearchHistoryList({ keywords, onSelect, onRemove }: SearchHistor
       onMouseDown={(event) => event.preventDefault()}
     >
       {keywords.map((keyword) => (
-        <li key={keyword} className="flex h-10 items-center gap-4 text-content-subtitle">
+        <li key={keyword} className="-mx-3 flex h-10 items-center gap-4 rounded-lg px-3 text-content-subtitle transition-colors hover:bg-gray/50 hover:text-content-primary">
           <button
             type="button"
             className="h-full min-w-0 flex-1 truncate text-left text-caption"
