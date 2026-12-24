@@ -6,7 +6,10 @@ interface UseClickOutsideOptions {
 }
 
 /** 반환한 ref를 연결한 요소의 바깥을 누르면 onClickOutside를 호출한다. */
-export function useClickOutside<T extends Element>({ enabled, onClickOutside }: UseClickOutsideOptions) {
+export function useClickOutside<T extends Element>({
+  enabled,
+  onClickOutside,
+}: UseClickOutsideOptions) {
   const ref = useRef<T>(null)
 
   useEffect(() => {

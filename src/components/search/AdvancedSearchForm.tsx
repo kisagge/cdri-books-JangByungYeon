@@ -58,7 +58,7 @@ export function AdvancedSearchForm({
           aria-describedby={hasError ? errorId : undefined}
           autoComplete="off"
           enterKeyHint="search"
-          className="h-9 min-w-0 flex-1 border-b border-primary px-2.5 aria-invalid:border-red text-body2 outline-none placeholder:text-content-subtitle"
+          className="h-9 min-w-0 flex-1 border-b border-primary px-2.5 text-body2 outline-none placeholder:text-content-subtitle aria-invalid:border-red"
           onChange={(event) => {
             setQuery(event.target.value)
             setHasError(false)
@@ -67,7 +67,11 @@ export function AdvancedSearchForm({
       </div>
       {/* 입력창과 버튼 사이 여백에 겹쳐 놓아 팝업 크기가 바뀌지 않게 한다. */}
       {hasError && (
-        <p id={errorId} role="alert" className="absolute top-[39px] left-[114px] text-small text-red">
+        <p
+          id={errorId}
+          role="alert"
+          className="absolute top-[39px] left-[114px] text-small text-red"
+        >
           검색어를 입력해 주세요.
         </p>
       )}

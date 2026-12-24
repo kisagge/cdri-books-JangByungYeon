@@ -17,7 +17,7 @@ export function Header() {
             key={to}
             to={to}
             className={({ isActive }) =>
-              `border-b transition-colors pt-[9px] pb-2 text-body2 sm:text-body1 ${isActive ? 'border-primary' : 'border-transparent hover:border-gray'}`
+              `border-b pt-[9px] pb-2 text-body2 transition-colors sm:text-body1 ${isActive ? 'border-primary' : 'border-transparent hover:border-gray'}`
             }
           >
             {label}
