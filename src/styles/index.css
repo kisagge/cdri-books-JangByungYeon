@@ -21,6 +21,7 @@
 
   /* 시안에 없어 직접 정한 색상 */
   --color-primary-hover: #3a70dc;
+  --color-error: #c9330f;
 
   --text-title1: 24px;
   --text-title1--line-height: 24px;
@@ -54,6 +55,18 @@
     from {
       opacity: 0;
     }
+  }
+}
+
+/* 시안 색상 중 일부는 대비가 낮아, 기기에서 고대비를 켠 사용자에게는 더 진한 색을 보여준다. (WCAG AA) */
+@media (prefers-contrast: more) {
+  :root {
+    --color-primary: #1f5fd6;
+    --color-primary-hover: #174aa8;
+    --color-red: #c9330f;
+    --color-content-secondary: #4f5663;
+    --color-content-subtitle: #5b6270;
+    --color-icon: #5b6270;
   }
 }
 

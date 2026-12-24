@@ -4,6 +4,7 @@ import { ChevronIcon } from '@/components/ui/icons'
 
 interface DetailToggleButtonProps {
   ref: RefObject<HTMLButtonElement | null>
+  title: string
   isExpanded: boolean
   className?: string
   onClick: () => void
@@ -11,6 +12,7 @@ interface DetailToggleButtonProps {
 
 export function DetailToggleButton({
   ref,
+  title,
   isExpanded,
   className,
   onClick,
@@ -20,6 +22,7 @@ export function DetailToggleButton({
       ref={ref}
       variant="gray"
       className={className}
+      aria-label={`${title} 상세보기`}
       aria-expanded={isExpanded}
       onClick={onClick}
     >

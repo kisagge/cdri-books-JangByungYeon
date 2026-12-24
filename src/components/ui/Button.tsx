@@ -2,7 +2,7 @@ import type { ComponentProps } from 'react'
 
 const VARIANTS = {
   primary: 'bg-primary text-white hover:bg-primary-hover',
-  gray: 'bg-light-gray text-content-secondary hover:bg-gray/70',
+  gray: 'bg-light-gray text-content-secondary hover:bg-gray/70 hover:text-content-primary',
   outline: 'border border-content-subtitle text-content-subtitle hover:bg-light-gray',
 }
 
@@ -42,6 +42,7 @@ export function ButtonLink({
   variant,
   size,
   className,
+  children,
   ...props
 }: ComponentProps<'a'> & ButtonStyleProps) {
   return (
@@ -50,6 +51,8 @@ export function ButtonLink({
       rel="noopener noreferrer"
       className={getButtonClassName({ variant, size, className })}
       {...props}
-    />
+    >
+      {children}
+    </a>
   )
 }

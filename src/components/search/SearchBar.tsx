@@ -16,7 +16,10 @@ export function SearchBar({ defaultValue, history, onSearch, onRemoveHistory }: 
 
   const search = (input: string) => {
     const keyword = input.trim()
-    if (!keyword) return
+    if (!keyword) {
+      inputRef.current?.focus()
+      return
+    }
     setValue(keyword)
     setIsOpen(false)
     onSearch(keyword)
@@ -45,8 +48,7 @@ export function SearchBar({ defaultValue, history, onSearch, onRemoveHistory }: 
       onKeyDown={(event) => event.key === 'Escape' && setIsOpen(false)}
     >
       <div className="absolute inset-x-0 top-0 z-10 rounded-[25px] bg-light-gray">
-        <label className="flex h-[50px] items-center gap-3.5 px-3">
-          <SearchIcon className="size-6.5 shrink-0" />
+        <div className="flex h-[50px] items-center">
           <input
             ref={inputRef}
             value={value}
@@ -54,12 +56,16 @@ export function SearchBar({ defaultValue, history, onSearch, onRemoveHistory }: 
             aria-label="검색어"
             autoComplete="off"
             enterKeyHint="search"
-            className="h-full min-w-0 flex-1 text-caption outline-none placeholder:text-content-subtitle"
+            className="h-full min-w-0 flex-1 pr-3 text-caption outline-none placeholder:text-content-subtitle"
             onChange={(event) => setValue(event.target.value)}
             onFocus={() => setIsOpen(true)}
             onClick={() => setIsOpen(true)}
           />
-        </label>
+          {/* 입력한 뒤 이어서 누를 수 있도록, 화면에서는 왼쪽에 있지만 순서는 입력창 다음에 둔다. */}
+          <button type="submit" aria-label="검색" className="order-first h-full pr-3.5 pl-3">
+            <SearchIcon className="size-6.5" />
+          </button>
+        </div>
         {isOpen && history.length > 0 && (
           <SearchHistoryList keywords={history} onSelect={search} onRemove={handleRemove} />
         )}

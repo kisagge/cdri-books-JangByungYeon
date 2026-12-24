@@ -31,7 +31,7 @@ describe('찜하기 버튼', () => {
     await screen.findByText('책 1')
     await user.click(getFavoriteButton('책 1'))
 
-    await user.click(screen.getByRole('button', { name: '상세보기' }))
+    await user.click(screen.getByRole('button', { name: /상세보기$/ }))
     expect(getFavoriteButton('책 1')).toHaveAttribute('aria-pressed', 'true')
 
     await user.click(getFavoriteButton('책 1'))
@@ -103,9 +103,9 @@ describe('내가 찜한 책', () => {
     setFavorites([book])
     const user = renderApp('/favorites')
     const item = within(screen.getByRole('listitem'))
-    expect(item.getByRole('link', { name: '구매하기' })).toHaveAttribute('href', book.url)
+    expect(item.getByRole('link', { name: /구매하기/ })).toHaveAttribute('href', book.url)
 
-    await user.click(item.getByRole('button', { name: '상세보기' }))
+    await user.click(item.getByRole('button', { name: /상세보기$/ }))
 
     expect(screen.getByText(book.contents)).toBeInTheDocument()
   })

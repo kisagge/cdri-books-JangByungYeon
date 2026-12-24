@@ -11,7 +11,7 @@ export function Header() {
       <Link to="/" className="text-caption font-bold sm:text-title1">
         CERTICOS BOOKS
       </Link>
-      <nav className="flex gap-3 sm:gap-8 lg:gap-14">
+      <nav aria-label="주요 메뉴" className="flex gap-3 sm:gap-8 lg:gap-14">
         {NAV_ITEMS.map(({ to, label }) => (
           <NavLink
             key={to}

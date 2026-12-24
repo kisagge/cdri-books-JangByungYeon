@@ -38,6 +38,25 @@ describe('전체 검색', () => {
     expect(screen.queryByText('검색된 결과가 없습니다.')).not.toBeInTheDocument()
   })
 
+  test('돋보기 버튼을 눌러도 검색한다', async () => {
+    const requests = mockBookSearch(createBooks(1))
+    const user = renderApp()
+    await user.type(getInput(), '하루키')
+
+    await user.click(screen.getByRole('button', { name: '검색' }))
+
+    expect(await screen.findByText('책 1')).toBeInTheDocument()
+    expect(requests[0].get('query')).toBe('하루키')
+  })
+
+  test('검색어 없이 돋보기 버튼을 누르면 입력창으로 이동한다', async () => {
+    const user = renderApp()
+
+    await user.click(screen.getByRole('button', { name: '검색' }))
+
+    expect(getInput()).toHaveFocus()
+  })
+
   test('빈 검색어는 무시한다', async () => {
     const requests = mockBookSearch(createBooks(1))
     const user = renderApp()
