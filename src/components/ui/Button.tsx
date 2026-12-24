@@ -1,9 +1,9 @@
 import type { ComponentProps } from 'react'
 
 const VARIANTS = {
-  primary: 'bg-primary text-white',
-  gray: 'bg-light-gray text-content-secondary',
-  outline: 'border border-content-subtitle text-content-subtitle',
+  primary: 'bg-primary text-white hover:bg-primary-hover',
+  gray: 'bg-light-gray text-content-secondary hover:bg-gray/70',
+  outline: 'border border-content-subtitle text-content-subtitle hover:bg-light-gray',
 }
 
 const SIZES = {
@@ -19,7 +19,7 @@ interface ButtonStyleProps {
 }
 
 function getButtonClassName({ variant = 'primary', size = 'md', className = '' }: ButtonStyleProps) {
-  return `inline-flex items-center justify-center gap-1.5 rounded-lg ${VARIANTS[variant]} ${SIZES[size]} ${className}`
+  return `inline-flex items-center justify-center gap-1.5 rounded-lg transition-colors ${VARIANTS[variant]} ${SIZES[size]} ${className}`
 }
 
 export function Button({ variant, size, className, ...props }: ComponentProps<'button'> & ButtonStyleProps) {
