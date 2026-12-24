@@ -6,7 +6,8 @@ import { scrollToBottom } from '@/test/intersectionObserver'
 import { renderApp } from '@/test/render'
 import { mockBookSearch } from '@/test/server'
 
-const setFavorites = (favorites: ReturnType<typeof createBooks>) => useFavoritesStore.setState({ favorites })
+const setFavorites = (favorites: ReturnType<typeof createBooks>) =>
+  useFavoritesStore.setState({ favorites })
 const getFavoriteButton = (title: string) => screen.getByRole('button', { name: `${title} 찜하기` })
 
 describe('찜하기 버튼', () => {
@@ -57,7 +58,9 @@ describe('내가 찜한 책', () => {
     await user.click(screen.getByRole('link', { name: '내가 찜한 책' }))
 
     expect(screen.getByRole('status')).toHaveTextContent('총 2건')
-    const titles = screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent)
+    const titles = screen
+      .getAllByRole('heading', { level: 2 })
+      .map((heading) => heading.textContent)
     expect(titles).toEqual(['책 3', '책 1'])
   })
 

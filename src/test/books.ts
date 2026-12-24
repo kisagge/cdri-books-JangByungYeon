@@ -16,5 +16,7 @@ export function createBook(overrides: Partial<Book> = {}): Book {
 }
 
 export function createBooks(count: number): Book[] {
-  return Array.from({ length: count }, (_, i) => createBook({ title: `책 ${i + 1}`, isbn: `isbn-${i + 1}` }))
+  return Array.from({ length: count }, (_, i) =>
+    createBook({ title: `책 ${i + 1}`, isbn: `isbn-${i + 1}` }),
+  )
 }

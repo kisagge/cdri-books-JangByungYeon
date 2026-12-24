@@ -6,7 +6,10 @@ interface UseInfiniteScrollOptions {
 }
 
 /** 반환한 ref를 목록 끝에 두면, 화면에 가까워질 때 onReachEnd를 호출한다. */
-export function useInfiniteScroll<T extends Element>({ enabled, onReachEnd }: UseInfiniteScrollOptions) {
+export function useInfiniteScroll<T extends Element>({
+  enabled,
+  onReachEnd,
+}: UseInfiniteScrollOptions) {
   const ref = useRef<T>(null)
 
   // 로딩이 끝나 enabled가 다시 true가 되면 새로 관찰한다.

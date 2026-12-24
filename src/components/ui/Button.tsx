@@ -18,16 +18,32 @@ interface ButtonStyleProps {
   className?: string
 }
 
-function getButtonClassName({ variant = 'primary', size = 'md', className = '' }: ButtonStyleProps) {
+function getButtonClassName({
+  variant = 'primary',
+  size = 'md',
+  className = '',
+}: ButtonStyleProps) {
   return `inline-flex items-center justify-center gap-1.5 rounded-lg transition-colors ${VARIANTS[variant]} ${SIZES[size]} ${className}`
 }
 
-export function Button({ variant, size, className, ...props }: ComponentProps<'button'> & ButtonStyleProps) {
-  return <button type="button" className={getButtonClassName({ variant, size, className })} {...props} />
+export function Button({
+  variant,
+  size,
+  className,
+  ...props
+}: ComponentProps<'button'> & ButtonStyleProps) {
+  return (
+    <button type="button" className={getButtonClassName({ variant, size, className })} {...props} />
+  )
 }
 
 /** 버튼 모양의 외부 링크. 항상 새 탭으로 연다. */
-export function ButtonLink({ variant, size, className, ...props }: ComponentProps<'a'> & ButtonStyleProps) {
+export function ButtonLink({
+  variant,
+  size,
+  className,
+  ...props
+}: ComponentProps<'a'> & ButtonStyleProps) {
   return (
     <a
       target="_blank"

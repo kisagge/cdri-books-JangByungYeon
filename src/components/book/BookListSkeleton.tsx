@@ -1,12 +1,14 @@
 import { CollapsedLayout } from '@/components/book/CollapsedLayout'
 import { Skeleton } from '@/components/ui/Skeleton'
 
-const ACTION_CLASS_NAME = 'h-12 flex-1 rounded-lg sm:w-[115px] sm:flex-none'
-
 /** 응답이 빠르면 깜빡이지 않도록, 자리는 바로 차지하되 조금 늦게 나타난다. */
 export function BookListSkeleton({ count }: { count: number }) {
   return (
-    <div role="progressbar" aria-label="불러오는 중" className="motion-safe:animate-fade-in-delayed">
+    <div
+      role="progressbar"
+      aria-label="불러오는 중"
+      className="motion-safe:animate-fade-in-delayed"
+    >
       {Array.from({ length: count }, (_, index) => (
         <div key={index} data-testid="book-skeleton" className="border-b border-gray">
           <CollapsedLayout
@@ -20,8 +22,8 @@ export function BookListSkeleton({ count }: { count: number }) {
             price={<Skeleton className="h-4.5 w-[75px]" />}
             actions={
               <>
-                <Skeleton className={ACTION_CLASS_NAME} />
-                <Skeleton className={ACTION_CLASS_NAME} />
+                <Skeleton className="h-12 rounded-lg" />
+                <Skeleton className="h-12 rounded-lg" />
               </>
             }
           />

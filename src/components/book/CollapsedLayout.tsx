@@ -16,7 +16,9 @@ export function CollapsedLayout({ cover, titleAndAuthors, price, actions }: Coll
         {titleAndAuthors}
         <div className="mt-1 lg:mx-14 lg:mt-0 lg:shrink-0">{price}</div>
       </div>
-      <div className="flex w-full gap-2 sm:w-auto sm:shrink-0">{actions}</div>
+      <div className="flex w-full gap-2 *:flex-1 sm:w-auto sm:shrink-0 sm:*:w-[115px] sm:*:flex-none">
+        {actions}
+      </div>
     </div>
   )
 }

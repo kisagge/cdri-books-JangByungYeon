@@ -15,7 +15,10 @@ export const useSearchHistoryStore = create<SearchHistoryState>()(
       keywords: [],
       addKeyword: (keyword) =>
         set(({ keywords }) => ({
-          keywords: [keyword, ...keywords.filter((item) => item !== keyword)].slice(0, MAX_KEYWORDS),
+          keywords: [keyword, ...keywords.filter((item) => item !== keyword)].slice(
+            0,
+            MAX_KEYWORDS,
+          ),
         })),
       removeKeyword: (keyword) =>
         set(({ keywords }) => ({ keywords: keywords.filter((item) => item !== keyword) })),

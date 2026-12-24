@@ -34,6 +34,7 @@ KAKAO_REST_API_KEY=발급받은_REST_API_키
 | `npm run build` | 타입 검사 후 빌드 |
 | `npm run preview` | 빌드 결과 확인 |
 | `npm run lint` | 린트 |
+| `npm run format` | 코드 자동 정렬 (Prettier) |
 | `npm test` | 테스트 (API 키 없이 실행 가능) |
 
 ## 폴더 구조 및 주요 코드 설명
@@ -47,7 +48,7 @@ src
 │   ├── layout   헤더와 화면 틀
 │   ├── book     도서 항목, 표지, 가격, 찜하기 버튼
 │   └── search   검색창, 검색 기록, 상세 검색
-├── hooks        검색 쿼리, 찜 목록, 펼침 애니메이션, 스크롤과 바깥 클릭 감지
+├── hooks        검색 조건과 쿼리, 찜 목록, 펼침 애니메이션, 스크롤과 바깥 클릭 감지
 ├── pages        화면. 저장소와 API를 컴포넌트에 연결
 ├── stores       브라우저에 저장하는 상태
 ├── styles       디자인 토큰
@@ -60,13 +61,20 @@ src
 | 파일 | 설명 |
 | --- | --- |
 | [vite.config.ts](vite.config.ts) | `/api/books` 요청에 API 키를 붙여 카카오로 전달하는 프록시 |
-| [SearchPage.tsx](src/pages/SearchPage.tsx) | 주소의 검색 조건을 기준으로 검색창, 상세 검색, 결과를 연결 |
+| [useSearchCondition.ts](src/hooks/useSearchCondition.ts) | 주소에서 검색 조건을 읽고 바꾸는 훅 |
+| [SearchPage.tsx](src/pages/SearchPage.tsx), [SearchResult.tsx](src/pages/SearchResult.tsx) | 검색 입력과 결과 표시. 로딩, 에러, 빈 결과 처리 |
 | [useBookSearch.ts](src/hooks/useBookSearch.ts) | 10개 단위 조회, 마지막 페이지 판단, 중복 도서 제거 |
 | [InfiniteScroll.tsx](src/components/ui/InfiniteScroll.tsx) | 추가 로딩과 실패 시 재시도를 담당하는 공용 컴포넌트 |
-| [BookItem.tsx](src/components/book/BookItem.tsx) | 접힘과 펼침 상태를 가진 도서 항목 |
+| [BookItem.tsx](src/components/book/BookItem.tsx) | 도서 항목. 상태에 따라 `CollapsedBook`과 `ExpandedBook`을 전환 |
 | [price.ts](src/utils/price.ts) | 할인 여부를 판단하는 규칙 |
 | [useAccordion.ts](src/hooks/useAccordion.ts) | 펼치기 전후의 높이를 이어 주는 상세보기 애니메이션 |
 | [searchHistory.ts](src/stores/searchHistory.ts), [favorites.ts](src/stores/favorites.ts) | 검색 기록과 찜 목록을 localStorage에 저장 |
+
+### 코드 규칙
+
+- 컴포넌트는 한 파일에서 한 가지 역할만 맡고, 여러 곳에서 쓰는 로직은 훅으로 분리합니다.
+- 주석은 코드만으로 알 수 없는 이유를 남길 때만 씁니다.
+- 포맷은 Prettier, 훅 의존성 누락은 린트(`exhaustive-deps`)로 확인합니다.
 
 ## 라이브러리 선택 이유
 
