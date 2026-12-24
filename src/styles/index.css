@@ -19,6 +19,9 @@
   --color-content-title: #1a1e27;
   --color-icon: #b1b8c0;
 
+  /* 시안에 없어 직접 정한 색상 */
+  --color-primary-hover: #3a70dc;
+
   --text-title1: 24px;
   --text-title1--line-height: 24px;
   --text-title1--font-weight: 700;
