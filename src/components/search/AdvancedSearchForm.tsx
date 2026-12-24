@@ -70,7 +70,7 @@ export function AdvancedSearchForm({
         <p
           id={errorId}
           role="alert"
-          className="absolute top-[39px] left-[114px] text-small text-red"
+          className="absolute top-[39px] left-[114px] text-small text-error"
         >
           검색어를 입력해 주세요.
         </p>

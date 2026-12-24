@@ -1,9 +1,16 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
+  "plugins": ["react", "typescript", "oxc", "jsx-a11y"],
   "rules": {
     "react/rules-of-hooks": "error",
     "react/exhaustive-deps": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+    "react/only-export-components": ["warn", { "allowConstantExport": true }],
+    // 자식에서 올라온 Esc, 마우스 이벤트를 부모에서 처리하는 경우까지 경고해 끈다.
+    "jsx-a11y/no-static-element-interactions": "off",
+    "jsx-a11y/no-noninteractive-element-interactions": "off",
+    // 사용자가 직접 연 팝업의 입력창에만 쓴다.
+    "jsx-a11y/no-autofocus": "off",
+    // progress, dialog 등은 기본 스타일과 동작이 달라 role을 쓴다.
+    "jsx-a11y/prefer-tag-over-role": "off"
   }
 }

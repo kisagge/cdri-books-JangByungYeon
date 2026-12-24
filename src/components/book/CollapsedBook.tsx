@@ -4,8 +4,8 @@ import { BookPrice } from '@/components/book/BookPrice'
 import { CollapsedLayout } from '@/components/book/CollapsedLayout'
 import { DetailToggleButton } from '@/components/book/DetailToggleButton'
 import { FavoriteButton } from '@/components/book/FavoriteButton'
+import { PurchaseLink } from '@/components/book/PurchaseLink'
 import type { BookViewProps } from '@/components/book/types'
-import { ButtonLink } from '@/components/ui/Button'
 
 export function CollapsedBook({
   book,
@@ -31,8 +31,13 @@ export function CollapsedBook({
       price={<BookPrice book={book} />}
       actions={
         <>
-          <ButtonLink href={book.url}>구매하기</ButtonLink>
-          <DetailToggleButton ref={toggleRef} isExpanded={false} onClick={onToggle} />
+          <PurchaseLink book={book} />
+          <DetailToggleButton
+            title={book.title}
+            ref={toggleRef}
+            isExpanded={false}
+            onClick={onToggle}
+          />
         </>
       }
     />

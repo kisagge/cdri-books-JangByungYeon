@@ -52,7 +52,10 @@ export function Select<T extends string>({
         <ChevronIcon className="size-3.5 text-icon" />
       </button>
       {isOpen && (
-        <ul className="absolute inset-x-0 top-full z-10 mt-1.5 bg-white shadow-[0_0_4px_rgb(0_0_0/0.25)]">
+        <ul
+          aria-label={`${label} 목록`}
+          className="absolute inset-x-0 top-full z-10 mt-1.5 bg-white shadow-[0_0_4px_rgb(0_0_0/0.25)]"
+        >
           {options
             .filter((option) => option.value !== value)
             .map((option) => (

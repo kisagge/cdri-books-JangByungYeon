@@ -13,7 +13,7 @@ describe('도서 항목', () => {
     expect(await screen.findByText('13,500원')).toBeInTheDocument()
     expect(screen.queryByText('16,000원')).not.toBeInTheDocument()
     expect(screen.queryByText('책 소개')).not.toBeInTheDocument()
-    const link = screen.getByRole('link', { name: '구매하기' })
+    const link = screen.getByRole('link', { name: /구매하기/ })
     expect(link).toHaveAttribute('href', book.url)
     expect(link).toHaveAttribute('target', '_blank')
   })
@@ -21,26 +21,26 @@ describe('도서 항목', () => {
   test('상세보기를 누르면 책 소개와 원가, 할인가를 펼치고 다시 누르면 접는다', async () => {
     mockBookSearch([createBook()])
     const user = renderApp('/?query=하루키')
-    const toggle = await screen.findByRole('button', { name: '상세보기' })
+    const toggle = await screen.findByRole('button', { name: /상세보기$/ })
 
     await user.click(toggle)
 
     expect(screen.getByText('하루키 월드의 빛나는 다이아몬드')).toBeInTheDocument()
     expect(screen.getByText('16,000원').tagName).toBe('DEL')
     expect(screen.getByText('13,500원')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: '상세보기' })).toHaveAttribute(
+    expect(screen.getByRole('button', { name: /상세보기$/ })).toHaveAttribute(
       'aria-expanded',
       'true',
     )
 
-    await user.click(screen.getByRole('button', { name: '상세보기' }))
+    await user.click(screen.getByRole('button', { name: /상세보기$/ }))
     expect(screen.queryByText('책 소개')).not.toBeInTheDocument()
   })
 
   test('할인가가 없으면 원가만 취소선 없이 보여준다', async () => {
     mockBookSearch([createBook({ sale_price: -1 })])
     const user = renderApp('/?query=하루키')
-    await user.click(await screen.findByRole('button', { name: '상세보기' }))
+    await user.click(await screen.findByRole('button', { name: /상세보기$/ }))
 
     expect(screen.getByText('16,000원').tagName).not.toBe('DEL')
     expect(screen.queryByText('할인가')).not.toBeInTheDocument()
@@ -49,7 +49,7 @@ describe('도서 항목', () => {
   test('여러 책을 동시에 펼칠 수 있다', async () => {
     mockBookSearch(createBooks(2))
     const user = renderApp('/?query=하루키')
-    for (const toggle of await screen.findAllByRole('button', { name: '상세보기' })) {
+    for (const toggle of await screen.findAllByRole('button', { name: /상세보기$/ })) {
       await user.click(toggle)
     }
 
@@ -63,7 +63,7 @@ describe('도서 항목', () => {
     expect(await screen.findByRole('img', { name: '표지 없음' })).toBeInTheDocument()
     expect(screen.getByText('가격 정보 없음')).toBeInTheDocument()
 
-    await user.click(screen.getByRole('button', { name: '상세보기' }))
+    await user.click(screen.getByRole('button', { name: /상세보기$/ }))
     expect(screen.getByText('책 소개가 없습니다.')).toBeInTheDocument()
   })
 })
@@ -87,11 +87,11 @@ describe('상세보기 애니메이션', () => {
     const animate = vi.spyOn(Element.prototype, 'animate')
     mockBookSearch([createBook()])
     const user = renderApp('/?query=하루키')
-    const toggle = await screen.findByRole('button', { name: '상세보기' })
+    const toggle = await screen.findByRole('button', { name: /상세보기$/ })
     expect(animate).not.toHaveBeenCalled()
 
     await user.click(toggle)
-    await user.click(screen.getByRole('button', { name: '상세보기' }))
+    await user.click(screen.getByRole('button', { name: /상세보기$/ }))
 
     // 버튼과 제목까지 깜빡이지 않도록 투명도는 건드리지 않고 높이만 움직인다.
     const keyframes = animate.mock.calls.map(([keyframes]) => keyframes)
@@ -113,7 +113,7 @@ describe('상세보기 애니메이션', () => {
     mockBookSearch([createBook()])
     const user = renderApp('/?query=하루키')
 
-    await user.click(await screen.findByRole('button', { name: '상세보기' }))
+    await user.click(await screen.findByRole('button', { name: /상세보기$/ }))
 
     expect(screen.getByText('책 소개')).toBeInTheDocument()
     expect(animate).not.toHaveBeenCalled()
@@ -123,11 +123,11 @@ describe('상세보기 애니메이션', () => {
     mockBookSearch([createBook()])
     const user = renderApp('/?query=하루키')
 
-    await user.click(await screen.findByRole('button', { name: '상세보기' }))
-    expect(screen.getByRole('button', { name: '상세보기' })).toHaveFocus()
+    await user.click(await screen.findByRole('button', { name: /상세보기$/ }))
+    expect(screen.getByRole('button', { name: /상세보기$/ })).toHaveFocus()
 
     await user.keyboard('{Enter}')
     expect(screen.queryByText('책 소개')).not.toBeInTheDocument()
-    expect(screen.getByRole('button', { name: '상세보기' })).toHaveFocus()
+    expect(screen.getByRole('button', { name: /상세보기$/ })).toHaveFocus()
   })
 })
